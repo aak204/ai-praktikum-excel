@@ -126,6 +126,10 @@ def save_evening_report(result: dict, out_path: Path) -> Path:
             writer, sheet_name="Найдены_ошибки", index=False
         )
         result["branch_statuses"].to_excel(writer, sheet_name="Контроль_филиалов", index=False)
+        for ws in writer.book.worksheets:
+            for col in ws.columns:
+                max_len = max((len(str(c.value or "")) for c in col), default=10)
+                ws.column_dimensions[col[0].column_letter].width = max(12, min(max_len + 5, 36))
     return out_path
 
 

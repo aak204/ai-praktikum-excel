@@ -28,7 +28,7 @@ INT_FMT = "#,##0"
 PCT_FMT = "0%"
 
 
-def _autofit_columns(ws: openpyxl.worksheet.worksheet.Worksheet, min_width: int = 12, max_width: int = 44) -> None:
+def _autofit_columns(ws: openpyxl.worksheet.worksheet.Worksheet, min_width: int = 12, max_width: int = 62) -> None:
     for col in ws.columns:
         col_letter = get_column_letter(col[0].column)
         max_len = 0
