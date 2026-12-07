@@ -57,6 +57,19 @@ def test_evening_audit_catches_all_traps_and_totals(tmp_path):
     # Контрольный чистый итог
     assert res["grand_clean_total"] == 900950.0
 
-    # Проверка генерации итогового Excel-файла
+    # Проверка генерации итогового Excel-файла и наличия явной строки итога
     out_xlsx = mod_audit.save_evening_report(res, tmp_path / "summary.xlsx")
     assert out_xlsx.exists()
+
+    import openpyxl
+
+    wb = openpyxl.load_workbook(out_xlsx, data_only=True)
+    assert "Сводка" in wb.sheetnames
+    ws_sum = wb["Сводка"]
+    rows = list(ws_sum.iter_rows(values_only=True))
+    headers = rows[0]
+    branch_idx = headers.index("branch")
+    clean_idx = headers.index("clean_revenue")
+    total_rows = [r for r in rows[1:] if r[branch_idx] == "Итоговая чистая выручка (W42)"]
+    assert len(total_rows) == 1
+    assert float(total_rows[0][clean_idx]) == 900950.0

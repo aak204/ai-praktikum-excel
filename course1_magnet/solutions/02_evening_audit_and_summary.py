@@ -120,16 +120,35 @@ def run_evening_audit(data_dir: Path = DATA_DIR) -> dict:
 
 def save_evening_report(result: dict, out_path: Path) -> Path:
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    summary_df = result["summary_by_branch"]
+    total_row = pd.DataFrame(
+        [
+            {
+                "branch": "Итоговая чистая выручка (W42)",
+                "orders": int(summary_df["orders"].sum()) if not summary_df.empty else 0,
+                "clean_revenue": result["grand_clean_total"],
+                "reported_revenue": round(float(summary_df["reported_revenue"].sum()), 2) if not summary_df.empty else 0.0,
+            }
+        ]
+    )
+    summary_with_total = pd.concat([summary_df, total_row], ignore_index=True)
+
     with pd.ExcelWriter(out_path, engine="openpyxl") as writer:
-        result["summary_by_branch"].to_excel(writer, sheet_name="Сводка", index=False)
+        summary_with_total.to_excel(writer, sheet_name="Сводка", index=False)
         result["traps"][["branch", "order_id", "product", "qty", "price", "reported_total", "expected_total", "diff_rub"]].to_excel(
             writer, sheet_name="Найдены_ошибки", index=False
         )
         result["branch_statuses"].to_excel(writer, sheet_name="Контроль_филиалов", index=False)
+
+        ws_sum = writer.book["Сводка"]
+        bold_font = openpyxl.styles.Font(bold=True)
+        for cell in ws_sum[ws_sum.max_row]:
+            cell.font = bold_font
+
         for ws in writer.book.worksheets:
             for col in ws.columns:
                 max_len = max((len(str(c.value or "")) for c in col), default=10)
-                ws.column_dimensions[col[0].column_letter].width = max(12, min(max_len + 5, 36))
+                ws.column_dimensions[col[0].column_letter].width = max(12, min(max_len + 5, 38))
     return out_path
 
 
