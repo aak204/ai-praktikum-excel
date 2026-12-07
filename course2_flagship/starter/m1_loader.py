@@ -8,6 +8,6 @@ def detect_csv_encoding_and_delim(csv_path: Path) -> tuple[str, str]:
     raise NotImplementedError
 
 
-def load_all_branches(master_csv: Path, exports_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+def load_all_branches(master_csv: Path, exports_dir: Path, prefix: str = "w43_") -> tuple[pd.DataFrame, pd.DataFrame]:
     # TODO: пройдитесь по branches_master.csv и зафиксируйте статус OK / ПУСТОЙ ФАЙЛ / ПРОПАЛ ФАЙЛ
     raise NotImplementedError
