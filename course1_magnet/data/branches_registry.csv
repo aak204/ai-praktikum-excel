@@ -1,0 +1,5 @@
+﻿branch_code;branch_name;manager;expected_file
+msk;Москва;Иванова Е.С.;filial_msk.xlsx
+spb;Санкт-Петербург;Петров А.В.;filial_spb.xlsx
+ekb;Екатеринбург;Сидорова О.Н.;filial_ekb.xlsx
+kzn;Казань;Хабибуллин Р.М.;filial_kzn.xlsx

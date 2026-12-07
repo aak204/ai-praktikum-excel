@@ -1,0 +1,13 @@
+﻿branch_code;branch_name;region;expected_format
+msk;Москва;Центр;xlsx
+spb;Санкт-Петербург;Северо-Запад;xlsx
+ekb;Екатеринбург;Урал;csv
+kzn;Казань;Поволжье;csv
+nsk;Новосибирск;Сибирь;xlsx
+krd;Краснодар;Юг;csv
+nnv;Нижний Новгород;Поволжье;xlsx
+rst;Ростов-на-Дону;Юг;csv
+ufa;Уфа;Поволжье;xlsx
+prm;Пермь;Урал;csv
+vrn;Воронеж;Центр;xlsx
+smr;Самара;Поволжье;csv

@@ -1,0 +1,27 @@
+{
+  "course1_magnet": {
+    "msk_header_row": 4,
+    "msk_unique_orders": 7,
+    "msk_duplicate_order": "MSK-1003",
+    "trap1_order": "MSK-1005",
+    "trap1_diff_rub": 15000.0,
+    "trap2_order": "SPB-2004",
+    "trap2_diff_rub": 24000.0,
+    "empty_branch": "ekb",
+    "missing_branch": "kzn",
+    "msk_clean_total": 571220.0,
+    "spb_clean_total": 329730.0,
+    "grand_clean_total": 900950.0
+  },
+  "course2_flagship": {
+    "branches_expected": 12,
+    "branches_with_data": 10,
+    "empty_branch": "vrn",
+    "missing_branch": "smr",
+    "clean_orders_count": 143,
+    "issue_rows_count": 12,
+    "exact_duplicates_dropped": 5,
+    "returns_count": 3,
+    "clean_net_revenue": 11595610.0
+  }
+}

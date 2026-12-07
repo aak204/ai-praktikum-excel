@@ -1,0 +1,3 @@
+# Пример строки для Linux/macOS crontab (`crontab -e`):
+# Запуск каждый понедельник в 08:30 с записью лога в report.log
+30 8 * * 1 cd /path/to/ai-praktikum-excel/course2_flagship/solutions && /usr/bin/python3 run_weekly_report.py >> ../output/cron.log 2>&1
